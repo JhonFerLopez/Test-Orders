@@ -11,7 +11,7 @@ class OrderRepository implements OrderInterface
 {
   public function findAll(): array
   {
-    return Orders::get()
+    return Orders::select()
       ->where('status', '!=', Orders::STATUS_DELIVERED)
       ->get();
   }

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Orders extends Model
@@ -30,6 +31,12 @@ class Orders extends Model
 
     public const STATUS_PENDING = 'pending';
     public const STATUS_DELIVERED = 'delivered';
+
+    public function scopeNotDelivered(Builder $query): Builder
+    {
+        return $query->where('status', '!=', 'delivered');
+    }
+
 
     public function items(): HasMany
     {

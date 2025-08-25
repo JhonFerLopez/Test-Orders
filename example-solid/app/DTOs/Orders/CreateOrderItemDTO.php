@@ -2,7 +2,7 @@
 
 namespace App\DTOs\Orders;
 
-class OrderItemDTO
+class CreateOrderItemDTO
 {
   public function __construct(
     public string $sku,

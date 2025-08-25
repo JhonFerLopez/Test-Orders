@@ -2,35 +2,39 @@
 
 namespace App\Repositories;
 
-use App\Contracts\OrderInterface;
-use App\DTOs\Orders\CreateOrderDTO;
-use App\DTOs\Orders\UpdateOrderStatusDTO;
+use App\Contracts\OrderRepositoryInterface as OrderRepositoryInterface;
 use App\Models\Orders as Orders;
 
-class OrderRepository implements OrderInterface
+class OrderRepository implements OrderRepositoryInterface
 {
-  public function findAll(): array
+  public function create(array $data): Orders
   {
-    return Orders::select()
-      ->where('status', '!=', Orders::STATUS_DELIVERED)
-      ->get();
+    $incrementId = $this->generateIncrementId();
+    $data['increment_id'] = $incrementId;
+    return Orders::create($data);
   }
 
-  public function createOrder(CreateOrderDTO $dto): Orders
-  {
-    return Orders::create($dto);
-  }
-
-  public function findById(int $id): Orders
+  public function findById(int $id): ?Orders
   {
     return Orders::find($id);
   }
 
-  public function updateOrderDelivered(Orders $order, UpdateOrderStatusDTO $data): Orders
+  public function findAllNotDelivered()
   {
-    $order->status = Orders::STATUS_DELIVERED;
-    $order->save();
+    return Orders::notDelivered()
+      ->orderBy('created_at', 'desc');
+  }
 
-    return $order;
+  public function updateStatusDelivered(int $id, string $status = Orders::STATUS_DELIVERED): bool
+  {
+    return Orders::where('id', $id)->update(['status' => $status]) > 0;
+  }
+
+  public function generateIncrementId()
+  {
+    $lastOrder = Orders::query()->orderBy('id', 'desc')->limit(1)->count();
+    print_r($lastOrder);
+
+    return $lastOrder ? $lastOrder + 1 : 1;
   }
 }

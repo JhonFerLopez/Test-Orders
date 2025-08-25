@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->string('increment_id')->unique();
+            $table->string('increment_id')->unique()->autoIncrement();
             $table->string('status')->nullable()->default('pending');
             $table->string('customer_email')->nullable();
             $table->string('customer_first_name')->nullable();

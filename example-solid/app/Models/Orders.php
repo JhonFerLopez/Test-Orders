@@ -23,15 +23,13 @@ class Orders extends Model
         'tax_amount',
         'grand_total',
         'sub_total',
+        'description',
         'customer_id',
         'cart_id',
     ];
 
     public const STATUS_PENDING = 'pending';
-    public const STATUS_PROCESSING = 'processing';
-    public const STATUS_COMPLETED = 'completed';
-    public const STATUS_CANCELLED = 'cancelled';
-    public const STATUS_FAILED = 'failed';  
+    public const STATUS_DELIVERED = 'delivered';
 
     public function items(): HasMany
     {

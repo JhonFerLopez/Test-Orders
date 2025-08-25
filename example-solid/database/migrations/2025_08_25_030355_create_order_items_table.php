@@ -24,7 +24,6 @@ return new class extends Migration
             $table->decimal('discount_amount', 12, 4)->default(0)->nullable();
             $table->decimal('tax_percent', 12, 4)->default(0)->nullable();
             $table->decimal('tax_amount', 12, 4)->default(0)->nullable();
-            $table->string('description')->nullable();
             $table->integer('product_id')->unsigned()->nullable();
             $table->integer('order_id')->unsigned()->nullable();
             $table->timestamps();

@@ -25,6 +25,7 @@ return new class extends Migration
             $table->decimal('tax_amount', 12, 4)->default(0)->nullable();
             $table->decimal('grand_total', 12, 4)->default(0)->nullable();
             $table->decimal('sub_total', 12, 4)->default(0)->nullable();
+            $table->string('description')->nullable();
             $table->integer('customer_id')->unsigned()->nullable();
             $table->integer('cart_id')->nullable();
             $table->timestamps();

@@ -23,7 +23,6 @@ class OrderItem extends Model
         'discount_amount',
         'tax_percent',
         'tax_amount',
-        'description',
         'product_id',
         'order_id',
     ];

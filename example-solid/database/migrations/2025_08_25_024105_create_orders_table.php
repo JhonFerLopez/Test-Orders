@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->string('increment_id')->unique()->autoIncrement();
-            $table->string('status')->nullable()->default('pending');
+            $table->string('status')->nullable()->default('initiated');
             $table->string('customer_email')->nullable();
             $table->string('customer_first_name')->nullable();
             $table->string('customer_last_name')->nullable();
@@ -29,6 +29,7 @@ return new class extends Migration
             $table->integer('customer_id')->unsigned()->nullable();
             $table->integer('cart_id')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

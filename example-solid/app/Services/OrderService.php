@@ -18,7 +18,7 @@ use Illuminate\Support\Collection;
 class OrderService implements OrderServiceInterface
 {
 
-  private const ALLOWED_STATUSES_FOR_DELIVERY = ['pending', 'delivered'];
+  private const ALLOWED_STATUSES_FOR_DELIVERY = [ Orders::STATUS_INITIATED, Orders::STATUS_SEND, Orders::STATUS_DELIVERED ];
  
   public function __construct(
     private OrderRepository $orderRepository,
@@ -63,7 +63,7 @@ class OrderService implements OrderServiceInterface
     return $order;
   }
 
-  public function updateOrderDelivered(int $id, UpdateOrderStatusDTO $data): Orders
+  public function updateOrder(int $id): Orders
   {
     $order = $this->orderRepository->findById($id);
 
@@ -74,33 +74,44 @@ class OrderService implements OrderServiceInterface
       throw new InvalidOrderStatusException($order->status);
     }
 
-    if ($data->status !== Orders::STATUS_DELIVERED) {
-      throw new InvalidOrderStatusException($data->status);
-    }
+    $data = $this->asignStatus($order); 
 
     try {
       return DB::transaction(function () use ($id, $order, $data) {
-        $updated = $this->orderRepository->updateStatusDelivered($id, $data->status);
+        $updated = $this->orderRepository->updateStatus($id, $data->status);
 
         if (!$updated) {
           throw new Exception('Failed to update order status');
         }
+        $updateOrder = $this->orderRepository->findById($id);
+        $this->orderDelete($updateOrder);
 
-        Log::info('Order status updated to delivered', [
-          'order_id' => $id,
-          'increment_id' => $order->increment_id,
-          'previous_status' => $order->status
-        ]);
-
-        return $this->orderRepository->findById($id);
+        return $updateOrder;
       });
     } catch (Exception $e) {
-      Log::error('Failed to update order to delivered', [
-        'order_id' => $id,
-        'error' => $e->getMessage()
-      ]);
-
       throw $e;
+    }    
+  }
+
+  private function asignStatus(Orders $order): UpdateOrderStatusDTO
+  {
+    $newStatus = $this->getNextStatus($order->status);
+    return new UpdateOrderStatusDTO($newStatus);
+  }
+
+  private function getNextStatus(string $status): string
+  {
+    return match ($status) {
+      Orders::STATUS_INITIATED => Orders::STATUS_SEND,
+      Orders::STATUS_SEND => Orders::STATUS_DELIVERED,
+      default => throw new InvalidOrderStatusException($status)
+    };
+  }
+
+  private function orderDelete(Orders $order): void
+  {
+    if ($order->status === Orders::STATUS_DELIVERED) {
+      $order->delete();
     }
   }
 }

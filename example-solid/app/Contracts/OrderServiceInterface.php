@@ -12,5 +12,5 @@ interface OrderServiceInterface
   public function findAll(): Collection;
   public function createOrder(CreateOrderDTO $dto): Orders;
   public function findById(int $id): Orders;
-  public function updateOrderDelivered(int $id , UpdateOrderStatusDTO $data): Orders;
+  public function updateOrder(int $id): Orders;
 }

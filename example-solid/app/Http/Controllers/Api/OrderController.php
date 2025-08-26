@@ -66,13 +66,10 @@ class OrderController extends BaseController
     }
   }
 
-  public function update(int $id, UpdateOrderStatusRequest $request): JsonResponse
+  public function updateStatus(int $id): JsonResponse
   {
     try {
-      $dto = new UpdateOrderStatusDTO(
-        $request->status,
-      );      
-      $order = $this->orderService->updateOrderDelivered($id, $dto);
+      $order = $this->orderService->updateOrder($id);
 
       return $this->response($order, true, 200);
     } catch (Exception $e) {

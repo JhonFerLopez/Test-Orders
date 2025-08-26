@@ -5,11 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;  
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Orders extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'increment_id',
@@ -29,7 +30,8 @@ class Orders extends Model
         'cart_id',
     ];
 
-    public const STATUS_PENDING = 'pending';
+    public const STATUS_INITIATED = 'initiated';
+    public const STATUS_SEND = 'sent';
     public const STATUS_DELIVERED = 'delivered';
 
     public function scopeNotDelivered(Builder $query): Builder

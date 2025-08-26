@@ -38,7 +38,7 @@ class CreateOrderDTO
       'description' => $this->description,
       'customer_id' => $this->customer_id,
       'cart_id' => $this->cart_id,
-      'status' => 'pending'
+      'status' => 'initiated',
     ];
   }
 }

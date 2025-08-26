@@ -5,6 +5,6 @@ namespace App\DTOs\Orders;
 class UpdateOrderStatusDTO
 {
   public function __construct(
-    public string $status = 'delivered',
+    public string $status,
   ) {}
 }

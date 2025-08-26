@@ -25,7 +25,7 @@ class OrderRepository implements OrderRepositoryInterface
       ->orderBy('created_at', 'desc');
   }
 
-  public function updateStatusDelivered(int $id, string $status = Orders::STATUS_DELIVERED): bool
+  public function updateStatus(int $id, string $status = Orders::STATUS_DELIVERED): bool
   {
     return Orders::where('id', $id)->update(['status' => $status]) > 0;
   }
